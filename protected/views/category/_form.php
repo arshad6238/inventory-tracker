@@ -9,7 +9,7 @@
 
     <div class="wf-page">
         <div class="wf-card">
-            <div class="wf-card-bar"></div>
+
             <div class="wf-card-body">
 
                 <div class="wf-header">

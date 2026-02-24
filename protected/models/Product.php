@@ -44,6 +44,19 @@ class Product extends CActiveRecord
             'updated_at' => 'Updated',
         ];
     }
+    public function scopes()
+    {
+        return [
+            'lowStock' => [
+                'condition' => 'quantity < :threshold',
+                'params'    => [
+                    ':threshold' => self::LOW_STOCK_THRESHOLD,
+                ],
+                'order'     => 'quantity ASC',
+            ],
+        ];
+    }
+
     public function getLowStockCount()
     {
         return Yii::app()->db->createCommand()
@@ -81,4 +94,20 @@ class Product extends CActiveRecord
     {
         return $this->quantity * $this->unit_price;
     }
+    public function getStockStatus()
+    {
+        if ($this->quantity == 0)
+        {
+            return 'out';
+        }
+        if ($this->quantity <5){
+            return 'low';
+        }
+        return 'ok';
+    }
+    public function isLowStock()
+    {
+        return $this->quantity < self::LOW_STOCK_THRESHOLD;
+    }
+
 }
